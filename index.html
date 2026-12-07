@@ -102,14 +102,17 @@
                     aria-label="Search cosmetics"
                 >
 
-                <select id="category-filter" aria-label="Filter by category">
-                    <option value="All">All categories</option>
-                    <option value="Helmets">Helmets</option>
-                    <option value="Tops">Tops</option>
-                    <option value="Bottoms">Bottoms</option>
-                    <option value="Gloves">Gloves</option>
-                    <option value="Shoes">Shoes</option>
-                    <option value="Accessories">Accessories</option>
+                <select<select id="category-filter" aria-label="Filter by category">
+    <option value="All">All categories</option>
+    <option value="Bikes">Bikes</option>
+    <option value="Helmets">Helmets</option>
+    <option value="Goggles">Goggles</option>
+    <option value="Shirts">Shirts</option>
+    <option value="Bottoms">Bottoms</option>
+    <option value="Handlebar">Handlebar</option>
+    <option value="Rear Wheel">Rear Wheel</option>
+    <option value="Hats">Hats</option>
+</select>
                 </select>
 
                 <select id="ownership-filter" aria-label="Filter by ownership">
@@ -158,59 +161,50 @@
                 </div>
 
 
-                <div class="equipment-panel">
-                    <h3>Equipment</h3>
-                    <p>Choose an item for each equipment slot.</p>
+                <div
 
-                    <div class="equipment-slots">
+                    <div class="equipment-slot">
+        <div><strong>Bikes</strong><span id="bikes-selected">Nothing selected</span></div>
+        <button class="choose-button" data-slot="bikes">Choose +</button>
+    </div>
 
-                        <div class="equipment-slot">
-                            <div>
-                                <strong>Helmet</strong>
-                                <span id="helmet-selected">Nothing selected</span>
-                            </div>
-                            <button class="choose-button" data-slot="helmet">Choose +</button>
-                        </div>
+    <div class="equipment-slot">
+        <div><strong>Helmets</strong><span id="helmets-selected">Nothing selected</span></div>
+        <button class="choose-button" data-slot="helmets">Choose +</button>
+    </div>
 
-                        <div class="equipment-slot">
-                            <div>
-                                <strong>Top</strong>
-                                <span id="top-selected">Nothing selected</span>
-                            </div>
-                            <button class="choose-button" data-slot="top">Choose +</button>
-                        </div>
+    <div class="equipment-slot">
+        <div><strong>Goggles</strong><span id="goggles-selected">Nothing selected</span></div>
+        <button class="choose-button" data-slot="goggles">Choose +</button>
+    </div>
 
-                        <div class="equipment-slot">
-                            <div>
-                                <strong>Bottoms</strong>
-                                <span id="bottoms-selected">Nothing selected</span>
-                            </div>
-                            <button class="choose-button" data-slot="bottoms">Choose +</button>
-                        </div>
+    <div class="equipment-slot">
+        <div><strong>Shirts</strong><span id="shirts-selected">Nothing selected</span></div>
+        <button class="choose-button" data-slot="shirts">Choose +</button>
+    </div>
 
-                        <div class="equipment-slot">
-                            <div>
-                                <strong>Gloves</strong>
-                                <span id="gloves-selected">Nothing selected</span>
-                            </div>
-                            <button class="choose-button" data-slot="gloves">Choose +</button>
-                        </div>
+    <div class="equipment-slot">
+        <div><strong>Bottoms</strong><span id="bottoms-selected">Nothing selected</span></div>
+        <button class="choose-button" data-slot="bottoms">Choose +</button>
+    </div>
 
-                        <div class="equipment-slot">
-                            <div>
-                                <strong>Shoes</strong>
-                                <span id="shoes-selected">Nothing selected</span>
-                            </div>
-                            <button class="choose-button" data-slot="shoes">Choose +</button>
-                        </div>
+    <div class="equipment-slot">
+        <div><strong>Handlebar</strong><span id="handlebar-selected">Nothing selected</span></div>
+        <button class="choose-button" data-slot="handlebar">Choose +</button>
+    </div>
 
-                        <div class="equipment-slot">
-                            <div>
-                                <strong>Accessories</strong>
-                                <span id="accessories-selected">Nothing selected</span>
-                            </div>
-                            <button class="choose-button" data-slot="accessories">Choose +</button>
-                        </div>
+    <div class="equipment-slot">
+        <div><strong>Rear Wheel</strong><span id="rear-wheel-selected">Nothing selected</span></div>
+        <button class="choose-button" data-slot="rear-wheel">Choose +</button>
+    </div>
+
+    <div class="equipment-slot">
+        <div><strong>Hats</strong><span id="hats-selected">Nothing selected</span></div>
+        <button class="choose-button" data-slot="hats">Choose +</button>
+    </div>
+
+</div>
+
 
                     </div>
 
