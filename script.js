@@ -39,12 +39,14 @@ let wantedItems = loadStorage(STORAGE_KEYS.wanted, []);
 let savedOutfits = loadStorage(STORAGE_KEYS.outfits, []);
 
 let currentOutfit = {
-    helmet: null,
-    top: null,
+    bikes: null,
+    helmets: null,
+    goggles: null,
+    shirts: null,
     bottoms: null,
-    gloves: null,
-    shoes: null,
-    accessories: null
+    handlebar: null,
+    "rear-wheel": null,
+    hats: null
 };
 
 let activeSlot = null;
@@ -65,12 +67,14 @@ function escapeHTML(value) {
 
 function getSlotCategory(slot) {
     const categories = {
-        helmet: "Helmets",
-        top: "Tops",
+        bikes: "Bikes",
+        helmets: "Helmets",
+        goggles: "Goggles",
+        shirts: "Shirts",
         bottoms: "Bottoms",
-        gloves: "Gloves",
-        shoes: "Shoes",
-        accessories: "Accessories"
+        handlebar: "Handlebar",
+        "rear-wheel": "Rear Wheel",
+        hats: "Hats"
     };
 
     return categories[slot];
@@ -382,13 +386,15 @@ document.addEventListener("keydown", event => {
 
 function updateRider() {
     const slots = [
-        "helmet",
-        "top",
-        "bottoms",
-        "gloves",
-        "shoes",
-        "accessories"
-    ];
+    "bikes",
+    "helmets",
+    "goggles",
+    "shirts",
+    "bottoms",
+    "handlebar",
+    "rear-wheel",
+    "hats"
+];
 
     slots.forEach(slot => {
         const display = document.getElementById(slot + "-selected");
