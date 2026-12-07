@@ -1,100 +1,204 @@
 
-/* EQUIPMENT PICKER POPUP */
+/* INTERACTIVE FEATURES */
 
-.equipment-picker-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.82);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+.database-controls {
+    margin-bottom: 35px;
 }
 
-.equipment-picker-panel {
-    background: #241A13;
-    border: 1px solid #98704B;
+.database-controls input {
     width: 100%;
-    max-width: 850px;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 35px;
-}
-
-.picker-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #493020;
-    padding-bottom: 20px;
-    margin-bottom: 25px;
-}
-
-.picker-header h2 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 38px;
-}
-
-.picker-close {
-    background: #493020;
+    padding: 17px;
+    background: #17120E;
     color: #E8DDC9;
     border: 1px solid #98704B;
-    padding: 12px 16px;
-    cursor: pointer;
+    border-radius: 4px;
+    font-size: 13px;
+    outline: none;
 }
 
-.picker-items {
+.category-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.category-button {
+    padding: 12px 18px;
+    background: #302219;
+    color: #C49A6C;
+    border: 1px solid #493020;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.category-button.active,
+.category-button:hover {
+    background: #98704B;
+    color: white;
+}
+
+.empty-state {
+    padding: 65px 20px;
+    text-align: center;
+    background: #302219;
+    border: 1px dashed #98704B;
+    grid-column: 1 / -1;
+}
+
+.empty-state p {
+    color: #B9A995;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.cosmetic-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
 }
 
-.picker-empty {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 55px 20px;
+.cosmetic-card {
     background: #302219;
-}
-
-.picker-empty p {
-    color: #B9A995;
-    line-height: 1.8;
-    margin-top: 12px;
-}
-
-.picker-item {
-    background: #302219;
+    padding: 20px;
     border: 1px solid #493020;
-    padding: 15px;
+    border-radius: 4px;
 }
 
-.picker-image {
-    height: 130px;
-    background: #493020;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #C49A6C;
-    font-size: 11px;
-    text-align: center;
-}
-
-.picker-image img {
-    max-width: 100%;
-    max-height: 100%;
+.cosmetic-card img {
+    width: 100%;
+    aspect-ratio: 1;
     object-fit: contain;
 }
 
-.picker-item h3 {
-    margin: 15px 0;
+.cosmetic-card h3 {
+    margin: 15px 0 8px;
 }
 
-.picker-item button {
+.cosmetic-card p {
+    color: #C49A6C;
+    font-size: 12px;
+}
+
+.cosmetic-card button,
+.rider-slot button,
+.saved-outfit button {
+    padding: 10px;
+    margin-top: 12px;
     width: 100%;
-    padding: 12px;
-    background: #98704B;
-    color: white;
-    border: none;
+    background: #493020;
+    color: #E8DDC9;
+    border: 1px solid #98704B;
     cursor: pointer;
+}
+
+.cosmetic-card button:hover,
+.cosmetic-card button.selected {
+    background: #98704B;
+}
+
+.rider-creator {
+    width: 100%;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.rider-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+}
+
+.rider-display h3 {
+    margin-top: 20px;
+}
+
+.rider-display p {
+    color: #C49A6C;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.rider-slots h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.rider-slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #493020;
+    padding: 10px 0;
+    font-size: 12px;
+}
+
+.rider-slot span {
+    color: #C49A6C;
+}
+
+.rider-slot strong {
+    text-align: right;
+}
+
+.rider-slot button {
+    width: auto;
+    margin: 0;
+    font-size: 10px;
+}
+
+.save-outfit-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: #98704B;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.saved-outfits {
+    padding: 20px;
+    border-top: 1px solid #493020;
+}
+
+.saved-outfits h3 {
+    margin-bottom: 15px;
+}
+
+.saved-outfit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #493020;
+}
+
+.saved-outfit strong {
+    flex: 1;
+}
+
+.saved-outfit button {
+    width: auto;
+}
+
+@media (max-width: 650px) {
+    .cosmetic-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rider-creator {
+        grid-template-columns: 1fr;
+    }
+
+    .saved-outfit {
+        flex-wrap: wrap;
+    }
 }
