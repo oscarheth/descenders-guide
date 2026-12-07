@@ -6,222 +6,237 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Descenders Guide</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <header class="site-header">
+        <a href="#home" class="logo">
+            <span class="logo-icon">◆</span>
+            DESCENDERS <span class="logo-light">GUIDE</span>
+        </a>
 
-    <header class="navbar">
-        <div class="logo">
-            <span class="logo-icon">D</span>
-            <span>DESCENDERS<span class="green"> GUIDE</span></span>
-        </div>
-
-        <nav>
+        <nav class="main-nav">
             <a href="#home">Home</a>
-            <a href="#database">Cosmetics</a>
-            <a href="#customiser">Rider Creator</a>
-            <a href="#collection">My Collection</a>
+            <a href="#cosmetics">Cosmetics</a>
+            <a href="#creator">Rider Creator</a>
         </nav>
-
-        <a href="#customiser" class="nav-button">CREATE RIDER ↗</a>
     </header>
-
-
-    <!-- HERO SECTION -->
 
     <main>
 
-        <section class="hero" id="home">
-
+        <!-- HOMEPAGE -->
+        <section id="home" class="hero">
             <div class="hero-content">
-                <p class="eyebrow">THE ULTIMATE DESCENDERS COMPANION</p>
+                <p class="eyebrow">THE ULTIMATE RIDER COMPANION</p>
 
-                <h1>
-                    RIDE YOUR WAY.<br>
-                    <span>BUILD YOUR LEGACY.</span>
-                </h1>
+                <h1>MAKE YOUR<br><span>RIDE YOUR OWN.</span></h1>
 
                 <p class="hero-description">
-                    Your ultimate Descenders companion.
-                    Explore cosmetics, build your dream rider
-                    and keep track of everything you want to unlock.
+                    Keep track of your Descenders cosmetics,
+                    plan your outfits and build your perfect rider.
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#customiser" class="primary-button">
-                        CREATE YOUR RIDER →
+                    <a href="#creator" class="button button-primary">
+                        Create your rider
                     </a>
 
-                    <a href="#database" class="secondary-button">
-                        EXPLORE COSMETICS
+                    <a href="#cosmetics" class="button button-secondary">
+                        Explore cosmetics
                     </a>
                 </div>
-
-                <div class="hero-stats">
-                    <div>
-                        <h3>01</h3>
-                        <p>BUILD YOUR RIDER</p>
-                    </div>
-
-                    <div>
-                        <h3>02</h3>
-                        <p>TRACK YOUR ITEMS</p>
-                    </div>
-
-                    <div>
-                        <h3>03</h3>
-                        <p>REACH YOUR GOALS</p>
-                    </div>
-                </div>
             </div>
 
-            <div class="hero-image">
-                <div class="image-overlay"></div>
-                <span class="image-label">THE WORLD OF DESCENDERS</span>
+            <div class="hero-decoration">
+                <span>RIDE</span>
+                <span>COLLECT</span>
+                <span>REPEAT</span>
             </div>
-
         </section>
 
 
-        <!-- FEATURED SECTIONS -->
-
-        <section class="features">
+        <!-- COSMETICS -->
+        <section id="cosmetics" class="page-section">
 
             <div class="section-heading">
-                <p class="eyebrow">EXPLORE THE PLATFORM</p>
-                <h2>YOUR RIDE. YOUR PROGRESSION.</h2>
-                <p>Everything you need to plan your perfect rider.</p>
+                <p class="eyebrow">BUILD YOUR COLLECTION</p>
+                <h2>Find your favourites.</h2>
+                <p>Explore cosmetics and keep track of what you own.</p>
             </div>
 
-            <div class="feature-grid">
+            <div class="collection-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="owned-count">0</span>
+                    <span class="stat-label">Owned</span>
+                </div>
 
-                <a href="#database" class="feature-card">
-                    <div class="feature-number">01 / DATABASE</div>
-                    <div class="feature-icon">◈</div>
-                    <h3>COSMETIC DATABASE</h3>
+                <div class="stat-card">
+                    <span class="stat-number" id="wanted-count">0</span>
+                    <span class="stat-label">Wanted</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-number" id="total-count">0</span>
+                    <span class="stat-label">Available items</span>
+                </div>
+            </div>
+
+            <div class="collection-progress">
+                <div class="progress-heading">
+                    <span>Collection progress</span>
+                    <span id="progress-text">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="cosmetic-controls">
+                <input
+                    type="search"
+                    id="cosmetic-search"
+                    placeholder="Search cosmetics..."
+                    aria-label="Search cosmetics"
+                >
+
+                <select id="category-filter" aria-label="Filter by category">
+                    <option value="All">All categories</option>
+                    <option value="Helmets">Helmets</option>
+                    <option value="Tops">Tops</option>
+                    <option value="Bottoms">Bottoms</option>
+                    <option value="Gloves">Gloves</option>
+                    <option value="Shoes">Shoes</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+
+                <select id="ownership-filter" aria-label="Filter by ownership">
+                    <option value="All">Everything</option>
+                    <option value="Owned">Owned</option>
+                    <option value="Wanted">Wanted</option>
+                    <option value="Unowned">Not owned</option>
+                </select>
+            </div>
+
+            <div id="cosmetic-grid" class="cosmetic-grid">
+                <div class="empty-state">
+                    <h3>Your collection starts here.</h3>
                     <p>
-                        Explore the cosmetics available in Descenders.
-                        Find your favourite gear and discover what
-                        you still need to unlock.
+                        Cosmetics will appear here once we add
+                        verified Descenders items.
                     </p>
-                    <span class="feature-link">EXPLORE ITEMS →</span>
-                </a>
-
-                <a href="#customiser" class="feature-card featured">
-                    <div class="feature-number">02 / CUSTOMISER</div>
-                    <div class="feature-icon">✳</div>
-                    <h3>RIDER CREATOR</h3>
-                    <p>
-                        Create your dream rider using actual
-                        in-game cosmetic items. Mix and match
-                        your favourite equipment.
-                    </p>
-                    <span class="feature-link">BUILD YOUR RIDER →</span>
-                </a>
-
-                <a href="#collection" class="feature-card">
-                    <div class="feature-number">03 / COLLECTION</div>
-                    <div class="feature-icon">▣</div>
-                    <h3>MY COLLECTION</h3>
-                    <p>
-                        Keep track of the cosmetics you own
-                        and the ones you're still working towards.
-                    </p>
-                    <span class="feature-link">VIEW COLLECTION →</span>
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- COSMETIC DATABASE -->
-
-        <section class="database-section" id="database">
-
-            <div class="section-heading left-heading">
-                <p class="eyebrow">THE ITEM LIBRARY</p>
-                <h2>FIND YOUR NEXT FAVOURITE.</h2>
-                <p>
-                    Browse the in-game cosmetic collection
-                    and plan what you want to unlock.
-                </p>
-            </div>
-
-            <div class="database-placeholder">
-                <div class="placeholder-icon">◈</div>
-                <h3>THE COSMETIC DATABASE</h3>
-                <p>
-                    The item library is being prepared.
-                    Actual Descenders cosmetics will be added here.
-                </p>
-                <span>COMING SOON</span>
-            </div>
-
-        </section>
-
-
-        <!-- RIDER CUSTOMISER -->
-
-        <section class="customiser-section" id="customiser">
-
-            <div class="customiser-content">
-                <p class="eyebrow">CREATE YOUR PERFECT LOADOUT</p>
-
-                <h2>YOUR DREAM RIDER<br><span>STARTS HERE.</span></h2>
-
-                <p>
-                    Choose from real Descenders cosmetic items
-                    and create an outfit worth working towards.
-                    Save your dream combinations and track
-                    the items you still need.
-                </p>
-
-                <a href="#collection" class="primary-button">
-                    START BUILDING →
-                </a>
-            </div>
-
-            <div class="customiser-preview">
-                <div class="preview-circle"></div>
-                <div class="preview-text">
-                    RIDER CUSTOMISER
-                    <span>YOUR NEXT PROJECT</span>
                 </div>
             </div>
 
         </section>
 
 
-        <!-- COLLECTION -->
-
-        <section class="collection-section" id="collection">
+        <!-- RIDER CREATOR -->
+        <section id="creator" class="page-section creator-section">
 
             <div class="section-heading">
-                <p class="eyebrow">YOUR PERSONAL PROGRESS</p>
-                <h2>BUILD YOUR COLLECTION.</h2>
-                <p>
-                    Keep track of the gear you own
-                    and the gear you're chasing.
-                </p>
+                <p class="eyebrow">DESIGN YOUR LOADOUT</p>
+                <h2>Rider Creator.</h2>
+                <p>Put together your own Descenders outfit.</p>
             </div>
 
-            <div class="collection-box">
-                <div>
-                    <h3>YOUR COLLECTION</h3>
-                    <p>Your cosmetic collection will live here.</p>
+            <div class="creator-layout">
+
+                <div class="rider-preview">
+                    <div class="preview-heading">
+                        <span>YOUR RIDER</span>
+                        <span class="preview-status">OUTFIT PREVIEW</span>
+                    </div>
+
+                    <div class="rider-placeholder" id="rider-preview">
+                        <div class="rider-symbol">🚵</div>
+                        <p>Your rider preview</p>
+                        <small>Choose equipment to build your outfit.</small>
+                    </div>
                 </div>
 
-                <div class="collection-progress">
-                    <span>0 ITEMS OWNED</span>
-                    <div class="progress-bar">
-                        <div class="progress-fill"></div>
+
+                <div class="equipment-panel">
+                    <h3>Equipment</h3>
+                    <p>Choose an item for each equipment slot.</p>
+
+                    <div class="equipment-slots">
+
+                        <div class="equipment-slot">
+                            <div>
+                                <strong>Helmet</strong>
+                                <span id="helmet-selected">Nothing selected</span>
+                            </div>
+                            <button class="choose-button" data-slot="helmet">Choose +</button>
+                        </div>
+
+                        <div class="equipment-slot">
+                            <div>
+                                <strong>Top</strong>
+                                <span id="top-selected">Nothing selected</span>
+                            </div>
+                            <button class="choose-button" data-slot="top">Choose +</button>
+                        </div>
+
+                        <div class="equipment-slot">
+                            <div>
+                                <strong>Bottoms</strong>
+                                <span id="bottoms-selected">Nothing selected</span>
+                            </div>
+                            <button class="choose-button" data-slot="bottoms">Choose +</button>
+                        </div>
+
+                        <div class="equipment-slot">
+                            <div>
+                                <strong>Gloves</strong>
+                                <span id="gloves-selected">Nothing selected</span>
+                            </div>
+                            <button class="choose-button" data-slot="gloves">Choose +</button>
+                        </div>
+
+                        <div class="equipment-slot">
+                            <div>
+                                <strong>Shoes</strong>
+                                <span id="shoes-selected">Nothing selected</span>
+                            </div>
+                            <button class="choose-button" data-slot="shoes">Choose +</button>
+                        </div>
+
+                        <div class="equipment-slot">
+                            <div>
+                                <strong>Accessories</strong>
+                                <span id="accessories-selected">Nothing selected</span>
+                            </div>
+                            <button class="choose-button" data-slot="accessories">Choose +</button>
+                        </div>
+
                     </div>
-                    <span>START COLLECTING</span>
+
+                    <div class="creator-actions">
+                        <input
+                            type="text"
+                            id="outfit-name"
+                            placeholder="Name your outfit..."
+                            maxlength="35"
+                        >
+
+                        <button id="save-outfit" class="button button-primary">
+                            Save outfit
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVED OUTFITS -->
+            <div class="saved-section">
+                <h3>Saved outfits</h3>
+                <div id="saved-outfits" class="saved-outfits">
+                    <p class="empty-message">Your saved outfits will appear here.</p>
                 </div>
             </div>
 
@@ -230,20 +245,44 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- EQUIPMENT PICKER -->
+    <div id="equipment-picker" class="equipment-picker-overlay hidden">
 
-    <footer>
-        <div class="logo">
-            <span class="logo-icon">D</span>
-            DESCENDERS<span class="green"> GUIDE</span>
+        <div class="equipment-picker">
+            <div class="picker-heading">
+                <div>
+                    <p class="eyebrow">CUSTOMISE YOUR RIDER</p>
+                    <h2 id="picker-title">Choose equipment</h2>
+                </div>
+
+                <button id="close-picker" class="close-button" aria-label="Close">
+                    &times;
+                </button>
+            </div>
+
+            <input
+                type="search"
+                id="picker-search"
+                placeholder="Search your cosmetics..."
+                aria-label="Search equipment"
+            >
+
+            <div id="picker-items" class="picker-items">
+                <p class="empty-message">
+                    No verified cosmetics have been added yet.
+                </p>
+            </div>
+
         </div>
 
-        <p>An unofficial community companion for Descenders.</p>
-        <span>NOT AFFILIATED WITH NO MORE ROBOTS.</span>
+    </div>
+
+
+    <footer class="site-footer">
+        <p>DESCENDERS GUIDE</p>
+        <span>Made for riders, by riders.</span>
+        <small>Unofficial fan-made companion website. Not affiliated with Descenders.</small>
     </footer>
-
-
-    <script src="script.js"></script>
 
 </body>
 </html>
